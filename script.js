@@ -3,14 +3,8 @@ const chatInput=document.querySelector('#chatInput');
 const chatMessages=document.querySelector('#chatMessages');
 const clearChat=document.querySelector('#clearChat');
 
-const answers=[
- {keywords:['who are you','introduce','identity','school','major'],reply:'I’m Elin, a first-year student at Tianjin University–The Hong Kong Polytechnic University Shenzhen Institute of Future Technology, exploring intelligent medical engineering and brain-computer interfaces.'},
- {keywords:['like','interest','movie','anime'],reply:'I enjoy movies and anime. They are a way to relax, but also a window into different stories and forms of imagination.'},
- {keywords:['hope','ideal','become','future','goal'],reply:'I hope to become someone who keeps learning and exploring, connecting medicine, engineering, and technology while continuing to grow in cybersecurity.'},
- {keywords:['recent','bandit','finish','working','project'],reply:'I’m currently working through Bandit, using hands-on practice to learn Linux commands and cybersecurity fundamentals.'},
- {keywords:['security','good at','focus','direction','network'],reply:'I’m especially interested in cybersecurity and building experience through practical challenges like Bandit. I’m still learning and growing as a first-year student.'},
- {keywords:['feature','rings','remember'],reply:'One small detail that makes Elin easy to remember: she often wears rings.'}
-];
+// 数字分身后端：腾讯云 SCF 云函数，转发到通义千问
+const TWIN_URL='https://1546711934-dowfhh705b.ap-guangzhou.tencentscf.com';
 
 function appendMessage(text,type){
  const message=document.createElement('div');
@@ -25,11 +19,6 @@ function appendMessage(text,type){
  chatMessages.scrollTop=chatMessages.scrollHeight;
  return message;
 }
-function getAnswer(question){
- const normalized=question.toLowerCase().replace(/[？?！!。，,.]/g,'');
- const match=answers.find(item=>item.keywords.some(k=>normalized.includes(k.toLowerCase())));
- return match?match.reply:'这个问题我还在学习。Try asking “Who are you?”, “What do you like?”, “What are you working on?”, or “What do you hope to become?”';
-}
 function showTyping(){
  const wrap=document.createElement('div');
  wrap.className='message bot typing-message';
@@ -38,14 +27,26 @@ function showTyping(){
  chatMessages.scrollTop=chatMessages.scrollHeight;
  return wrap;
 }
-function askQuestion(question){
+async function askQuestion(question){
  const clean=question.trim();
  if(!clean)return;
  chatMessages.querySelector('.suggestions')?.remove();
  appendMessage(clean,'user');
  chatInput.value='';
  const typing=showTyping();
- window.setTimeout(()=>{typing.remove();appendMessage(getAnswer(clean),'bot')},420);
+ try{
+  const res=await fetch(TWIN_URL,{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({question:clean})
+  });
+  const data=await res.json();
+  typing.remove();
+  appendMessage(data.answer||'（没有收到回答，请稍后再试。）','bot');
+ }catch(err){
+  typing.remove();
+  appendMessage('（网络出错，暂时连不上分身，请稍后再试。）','bot');
+ }
 }
 chatForm.addEventListener('submit',e=>{e.preventDefault();askQuestion(chatInput.value)});
 document.querySelectorAll('[data-question]').forEach(button=>button.addEventListener('click',()=>askQuestion(button.dataset.question)));
