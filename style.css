@@ -2116,3 +2116,8 @@ html.unknown-space-open:not(.mouse-trail-off) .liquid-glow {
     gap: 4px 9px;
   }
 }
+
+/* Keep a little breathing room beneath the message composer. */
+#digital-twin .chat-form {
+  margin-bottom: 28px;
+}
