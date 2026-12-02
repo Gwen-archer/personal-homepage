@@ -1494,11 +1494,11 @@ html.unknown-space-open:not(.mouse-trail-off) .liquid-glow {
 .chat-card .clear-chat:hover { color: #eaf7fb; }
 
 /* ---- Messages ---- */
-.chat-card .chat-messages { color: #dbeef3; scrollbar-color: rgba(140, 225, 240, .5) transparent; }
-.chat-card .message-name { color: #7fa7b2; }
-.chat-card .message p { color: #dbeef3; }
+.chat-card .chat-messages { color: #f2fbfd; scrollbar-color: rgba(140, 225, 240, .5) transparent; }
+.chat-card .message-name { color: #a8cfd9; text-shadow: 0 0 3px rgba(0,0,0,.7), 1px 1px 2px rgba(0,0,0,.6); }
+.chat-card .message p { color: #ffffff; text-shadow: 0 0 2px rgba(0,0,0,.85), 1px 1px 2px rgba(0,0,0,.7), -1px -1px 2px rgba(0,0,0,.7), 1px -1px 2px rgba(0,0,0,.7), -1px 1px 2px rgba(0,0,0,.7); }
 .chat-card .message.user { border-left-color: rgba(120, 220, 235, .45); }
-.chat-card .message.user .message-name { color: #9fc4cd; }
+.chat-card .message.user .message-name { color: #b8dbe2; }
 .chat-card .typing i { background: #7fd6e4; }
 .chat-card .suggestions button { border-color: rgba(120, 220, 235, .3); color: #bfe3ea; background: rgba(0, 240, 255, .06); }
 .chat-card .suggestions button:hover { color: #eaf7fb; background: rgba(0, 240, 255, .16); }
